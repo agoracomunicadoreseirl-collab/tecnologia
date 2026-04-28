@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Proforma Ágora Comunicadores - Servicio Técnico</title>
+
+<link rel="icon" href="./logo-ico-agora2.ico" type="image/x-icon">
+<link rel="shortcut icon" href="./logo-ico-agora2.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="./logo-ico-agora2.png">
+
+<meta name="apple-mobile-web-app-title" content="Agora">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+  body{
+    margin:0;
+    background:#FFFFFF;
+    font-family:Arial, sans-serif;
+    color:#111;
+  }
+
+  .container{
+    max-width:860px;
+    margin:auto;
+    padding:15px;
+    background:white;
+    box-shadow:0 0 10px rgba(0,0,0,0.12);
+    position:relative;
+  }
+
+  /* CABECERA */
+  .header{
+    background:#000000;
+    color:white;
+    padding:25px 20px;
+    border-radius:8px;
+  }
+
+  .header-flex{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+  }
+
+  .header-logo{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    box-shadow:0 0 6px rgba(255,255,255,0.25);
+    flex:1;
+  }
+
+  .header-logo img{
+    width:140px;
+  }
+
+  .header-middle{
+    flex:2;
+    text-align:center;
+    font-size:13px;
+    line-height:1.45;
+  }
+
+  .header-info{
+    flex:1;
+    font-size:13px;
+    line-height:1.5;
+    text-align:right;
+    min-width:220px;
+  }
+
+  .ruc-box{
+    background:white;
+    color:#000000;
+    font-weight:bold;
+    border-radius:6px;
+    padding:6px 14px;
+    width:fit-content;
+    margin-top:10px;
+    margin-left:auto;
+    font-size:16px;
+  }
+
+  /* SECCIONES */
+  .section{
+    margin-top:22px;
+  }
+
+  .section-title{
+    font-weight:bold;
+    color:#000000;
+    margin-bottom:8px;
+    font-size:15px;
+  }
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .field label{
+    display:block;
+    font-size:12px;
+    color:#333;
+    margin-bottom:4px;
+  }
+
+  .field input,
+  .field textarea{
+    width:100%;
+    border:none;
+    border-bottom:1px solid #555;
+    padding:8px 4px;
+    font-size:14px;
+    outline:none;
+    background:transparent;
+    color:#111;
+  }
+
+  .field textarea{
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:10px 10px;
+    min-height:64px;
+    resize:vertical;
+  }
+
+  .inline-row{
+    display:flex;
+    gap:10px;
+    align-items:end;
+    flex-wrap:wrap;
+  }
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#f5f5f5;
+    border:1px solid #d4d4d4;
+    padding:8px 10px;
+    border-radius:10px;
+  }
+
+  /* TABLA */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+  }
+
+  th{
+    background:#000000;
+    color:white;
+    padding:10px 6px;
+    font-size:13px;
+    text-align:left;
+  }
+
+  td{
+    border:1px solid #000000;
+    padding:6px;
+    vertical-align:middle;
+  }
+
+  td input{
+    width:100%;
+    border:none;
+    font-size:14px;
+    outline:none;
+    background:transparent;
+    color:#111;
+  }
+
+  .num{
+    text-align:right;
+  }
+
+  .center{
+    text-align:center;
+  }
+
+  /* BOTONES */
+  .btn{
+    background:#000000;
+    color:white;
+    padding:10px 14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    margin:10px 8px 0 0;
+    border:none;
+  }
+
+  .btn.secondary{
+    background:#222222;
+  }
+
+  .btn.light{
+    background:#f5f5f5;
+    color:#000000;
+    border:1px solid #cccccc;
+  }
+
+  /* ACCIONES */
+  .acciones{
+    text-align:center;
+    white-space:nowrap;
+  }
+
+  .btn-icon{
+    background:transparent;
+    border:1px solid #000000;
+    color:#000000;
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 2px;
+  }
+
+  .btn-icon:hover{
+    background:#000000;
+    color:white;
+  }
+
+  /* TOTALES */
+  .totals-wrap{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:14px;
+    margin-top:18px;
+    align-items:start;
+  }
+
+  .note-box{
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:12px 12px;
+    background:#fafafa;
+    font-size:13px;
+    line-height:1.45;
+  }
+
+  .total-box{
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:14px 14px;
+  }
+
+  .total-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:15px;
+    margin-bottom:10px;
+  }
+
+  .total-row strong{
+    font-size:16px;
+  }
+
+  .total-row input{
+    width:140px;
+    border:none;
+    border-bottom:1px solid #555;
+    text-align:right;
+    font-size:15px;
+    outline:none;
+    background:transparent;
+    color:#111;
+  }
+
+  /* CONDICIONES */
+  .checks{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .check{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:10px 10px;
+    background:#fff;
+  }
+
+  .check input{
+    width:18px;
+    height:18px;
+    accent-color:#000000;
+  }
+
+  /* FOOTER */
+  .footer{
+    margin-top:24px;
+    font-size:13px;
+  }
+
+  .footer img{
+    max-width:130px;
+  }
+
+  .qr{
+    float:right;
+    width:90px;
+  }
+
+  /* WRAPPER TABLA */
+  .table-wrap{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    margin-top:10px;
+  }
+
+  /* Helpers móvil dentro de tabla */
+  .m-label{
+    display:none;
+  }
+
+  .m-row{
+    display:block;
+  }
+
+  .actions-buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px){
+    .container{
+      padding:10px;
+    }
+
+    .header-flex{
+      flex-direction:column;
+      text-align:center;
+    }
+
+    .header-info{
+      text-align:center;
+    }
+
+    .ruc-box{
+      margin:10px auto;
+    }
+
+    .grid-2{
+      grid-template-columns:1fr;
+    }
+
+    .totals-wrap{
+      grid-template-columns:1fr;
+    }
+
+    .checks{
+      grid-template-columns:1fr;
+    }
+
+    .btn{
+      width:100%;
+      justify-content:center;
+      margin-right:0;
+    }
+
+    .inline-row{
+      gap:8px;
+    }
+
+    .pill{
+      padding:6px 8px;
+      border-radius:10px;
+    }
+
+    .pill input{
+      font-size:13px;
+    }
+
+    .header-middle{
+      font-size:12px;
+      line-height:1.3;
+    }
+
+    .table-wrap{
+      border:none;
+      overflow:visible;
+    }
+
+    table{
+      border-collapse:separate;
+      border-spacing:0 10px;
+      margin-top:0;
+    }
+
+    table tr:first-child{
+      display:none;
+    }
+
+    table tr{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      border:1px solid #e5e7eb;
+      border-radius:16px;
+      padding:12px;
+      background:#fff;
+    }
+
+    table td{
+      display:block;
+      border:none;
+      padding:0;
+    }
+
+    td[data-label="Servicio"],
+    td[data-label="Descripción"],
+    td[data-label="Total"],
+    td[data-label="Acciones"]{
+      grid-column:1 / -1;
+    }
+
+    .m-label{
+      display:inline-block;
+      font-weight:700;
+      font-size:13px;
+      color:#111827;
+      white-space:nowrap;
+    }
+
+    .m-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    td[data-label="Servicio"] .m-label,
+    td[data-label="Descripción"] .m-label{
+      min-width:92px;
+    }
+
+    td[data-label="Cant."] .m-label,
+    td[data-label="P. Unit"] .m-label{
+      min-width:56px;
+    }
+
+    table td input{
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:8px 12px;
+      background:#fff;
+      font-size:14px;
+      height:40px;
+      box-sizing:border-box;
+    }
+
+    td[data-label="Cant."] input,
+    td[data-label="P. Unit"] input{
+      height:38px;
+      padding:7px 10px;
+    }
+
+    .m-row.total{
+      justify-content:space-between;
+      margin-top:2px;
+    }
+
+    .m-row.total .totalItem{
+      font-weight:800;
+      font-size:18px;
+      color:#111827;
+    }
+
+    td[data-label="Acciones"] .m-row{
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .btn-icon{
+      width:48px;
+      height:48px;
+      border-radius:14px;
+    }
+  }
+
+  /* IMPRESIÓN */
+  @media print{
+    @page{
+      size:A4;
+      margin:12mm;
+    }
+
+    body{
+      background:white;
+      color:#111;
+      font-size:12pt;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .container{
+      box-shadow:none;
+      padding:0;
+      width:100%;
+      max-width:none;
+    }
+
+    .btn,
+    .no-print{
+      display:none !important;
+    }
+
+    th.acciones-col,
+    td.acciones{
+      display:none !important;
+    }
+
+    .table-wrap{
+      border:none !important;
+      overflow:visible !important;
+    }
+
+    table{
+      border-collapse:collapse !important;
+      border-spacing:0 !important;
+    }
+
+    tr{
+      display:table-row !important;
+      page-break-inside:avoid;
+    }
+
+    td{
+      display:table-cell !important;
+    }
+
+    .m-label{
+      display:none !important;
+    }
+
+    .m-row{
+      display:block !important;
+    }
+
+    .header{
+      background:transparent !important;
+      color:#111 !important;
+      padding:0 0 10px 0 !important;
+      border-radius:0 !important;
+      border-bottom:2px solid #000000;
+    }
+
+    .header-logo{
+      background:transparent !important;
+      box-shadow:none !important;
+      padding:0 !important;
+    }
+
+    .header-logo img{
+      width:120px !important;
+    }
+
+    .header-middle,
+    .header-info{
+      color:#111 !important;
+    }
+
+    .header-info input{
+      color:#111 !important;
+      border:none !important;
+      padding:0 !important;
+    }
+
+    .ruc-box{
+      background:transparent !important;
+      color:#111 !important;
+      border:1px solid #111;
+    }
+
+    th{
+      background:#f1f2f6 !important;
+      color:#111 !important;
+      border:1px solid #999 !important;
+    }
+
+    td{
+      border:1px solid #bbb !important;
+      padding:8px 6px !important;
+    }
+
+    input,
+    textarea{
+      border:none !important;
+      background:transparent !important;
+      color:#111 !important;
+      padding:0 !important;
+    }
+
+    textarea{
+      border:1px solid #bbb !important;
+      padding:6px 8px !important;
+    }
+
+    #condicionesPrint{
+      display:block !important;
+      margin-top:10px;
+      border:1px solid #bbb;
+      border-radius:10px;
+      padding:10px 12px;
+    }
+
+    #condicionesUI{
+      display:none !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- CABECERA -->
+  <div class="header">
+    <div class="header-flex">
+
+      <div class="header-logo">
+        <img src="https://i.postimg.cc/TYQjL4w8/logo-agora2.png" alt="Logo Agora">
+      </div>
+
+      <div class="header-middle">
+        <strong>SERVICIO TÉCNICO DE COMPUTADORAS Y LAPTOPS</strong><br>
+        REPARACIÓN DE LAPTOPS - PC - ALL IN ONE<br>
+        CAMBIO DE PANTALLA - TECLADO - BATERÍA - BISAGRAS<br>
+        INSTALACIÓN DE DISCO SSD / HDD - MEMORIA RAM<br>
+        FORMATEO - WINDOWS - OFFICE - PROGRAMAS - ANTIVIRUS<br>
+        MANTENIMIENTO PREVENTIVO Y CORRECTIVO<br>
+        <strong>SOLUCIONES TECNOLÓGICAS EN GENERAL</strong>
+      </div>
+
+      <div class="header-info">
+        <strong>PROFORMA N°</strong><br>
+
+        <div class="inline-row" style="justify-content:flex-end;">
+          <input id="numeroProforma" type="text" placeholder="0001-2026"
+            style="width:180px;border:none;border-bottom:2px solid white;background:transparent;color:white;text-align:right;margin-bottom:8px;">
+          <button class="btn light no-print" type="button" onclick="incrementarProforma()">+1</button>
+        </div>
+
+        Jr. Las Ortigas 1216 Urb. Las Flores de Lima<br>
+        ☏ 951 275 458 / 933 414 437<br>
+        agoracomunicadores2@gmail.com<br>
+        agoracomunicadoreseirl@gmail.com
+
+        <div class="ruc-box">RUC 20615031829</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DATOS -->
+  <div class="section">
+    <div class="section-title">Datos del cliente</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Cliente / Razón social</label>
+        <input id="clienteNombre" type="text" placeholder="Cliente / Empresa">
+      </div>
+
+      <div class="field">
+        <label>Teléfono</label>
+        <input
+          id="clienteTelefono"
+          type="tel"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="15"
+          placeholder="999999999"
+          oninput="soloNumerosTelefono(this)">
+      </div>
+
+      <div class="field">
+        <label>Dirección</label>
+        <input id="clienteDireccion" type="text" placeholder="Dirección del cliente">
+      </div>
+
+      <div class="field">
+        <label>RUC o DNI</label>
+        <input
+          id="clienteDoc"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="11"
+          placeholder="RUC o DNI"
+          oninput="soloNumerosDoc(this)">
+      </div>
+    </div>
+
+    <div class="inline-row" style="margin-top:10px;">
+      <div class="pill">
+        <small><strong>Fecha:</strong></small>
+        <input id="fecha" type="text" style="width:180px;border:none;">
+      </div>
+
+      <div class="pill">
+        <small><strong>Válido hasta:</strong></small>
+        <input id="validoHasta" type="text" style="width:180px;border:none;">
+      </div>
+
+      <div class="pill" style="width:250px">
+        <small><strong>Fecha de entrega:</strong></small>
+        <input id="fechaEntrega" type="date" style="border:none;">
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="section">
+    <div class="section-title">Detalle de servicios / repuestos</div>
+
+    <div class="table-wrap">
+      <table id="tabla">
+        <tr>
+          <th style="width:22%;">SERVICIO</th>
+          <th>DESCRIPCIÓN</th>
+          <th style="width:10%;">CANT.</th>
+          <th style="width:12%;">P. UNIT</th>
+          <th style="width:12%;">TOTAL</th>
+          <th class="acciones-col" style="width:14%;">ACCIONES</th>
+        </tr>
+      </table>
+    </div>
+
+    <button class="btn no-print" type="button" onclick="agregarFila()">+ Agregar servicio</button>
+    <button class="btn secondary no-print" type="button" onclick="imprimir()">🖨️ Imprimir / Guardar PDF</button>
+    <button class="btn light no-print" type="button" onclick="copiarResumen()">📋 Copiar resumen WhatsApp</button>
+  </div>
+
+  <!-- CONDICIONES -->
+  <div class="section" id="condicionesUI">
+    <div class="section-title">Condiciones del servicio</div>
+
+    <div class="checks">
+      <label class="check">
+        <input id="cIncluyeDiseno" type="checkbox">
+        <span>Incluye diagnóstico técnico</span>
+      </label>
+
+      <label class="check">
+        <input id="cIncluyeInstalacion" type="checkbox">
+        <span>Incluye instalación de software</span>
+      </label>
+
+      <label class="check">
+        <input id="cEntregaDomicilio" type="checkbox">
+        <span>Recojo / entrega a domicilio</span>
+      </label>
+
+      <label class="check">
+        <input id="cUrgente" type="checkbox">
+        <span>Servicio urgente</span>
+      </label>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="field" style="grid-column:1 / -1;">
+        <label>Observaciones técnicas</label>
+        <textarea id="observaciones" placeholder="Ej: Laptop no enciende, pantalla rota, disco duro dañado, equipo lento, mantenimiento completo, instalación de SSD, recuperación de datos..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN CONDICIONES PARA IMPRESIÓN -->
+  <div id="condicionesPrint" style="display:none;">
+    <div style="font-weight:bold; color:#111; margin-bottom:6px;">Condiciones / Observaciones técnicas</div>
+    <div id="condicionesPrintBody" style="font-size:11pt; line-height:1.4;"></div>
+  </div>
+
+  <!-- TOTALES -->
+  <div class="totals-wrap">
+
+    <div class="note-box">
+      <strong>Nota:</strong> Esta proforma tiene validez de 7 días.<br>
+      El servicio se realiza con un <strong>50% de adelanto</strong>.<br>
+      Una vez iniciado el diagnóstico, revisión o reparación, no hay devolución del adelanto.<br>
+      Los repuestos están sujetos a disponibilidad y validación técnica.<br>
+      <strong>Los precios no incluyen IGV.</strong>
+    </div>
+
+    <div class="total-box">
+      <div class="total-row">
+        <span>SUBTOTAL S/.</span>
+        <strong id="subtotal">0.00</strong>
+      </div>
+
+      <div class="total-row">
+        <span>ADELANTO S/.</span>
+        <input id="adelanto" type="number" min="0" step="0.01" value="0.00" oninput="recalcularSaldoDesdeAdelanto()">
+      </div>
+
+      <div class="total-row">
+        <span>SALDO S/.</span>
+        <strong id="saldo">0.00</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <img src="https://i.postimg.cc/ncTKjPLN/logo-azul.png" alt="Logo">
+    <img class="qr" src="https://i.postimg.cc/2yDdhpvs/QR-agora-200x.png" alt="QR">
+
+    <div style="margin-top:8px;">
+      <strong>Cuenta Bancaria:</strong> 1917301768030<br>
+      <strong>CCI:</strong> 00219100730176803054
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* Helpers */
+function pad2(n){
+  return String(n).padStart(2, "0");
+}
+
+function fechaDDMMYYYY(d){
+  return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}`;
+}
+
+function soloNumerosTelefono(input){
+  input.value = input.value.replace(/\D/g, "");
+}
+
+function soloNumerosDoc(input){
+  input.value = input.value.replace(/\D/g, "");
+}
+
+function parseNumber(v){
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function money(n){
+  return (Math.round(n * 100) / 100).toFixed(2);
+}
+
+/* Init fechas + 1 fila */
+(function init(){
+  const hoy = new Date();
+
+  document.getElementById("fecha").value = fechaDDMMYYYY(hoy);
+
+  const valido = new Date(hoy);
+  valido.setDate(valido.getDate() + 7);
+  document.getElementById("validoHasta").value = fechaDDMMYYYY(valido);
+
+  agregarFila();
+  wireCondiciones();
+  syncCondicionesPrint();
+})();
+
+/* Proforma +1 */
+function incrementarProforma(){
+  const input = document.getElementById("numeroProforma");
+  const v = (input.value || "").trim();
+
+  const m = v.match(/^(\d+)\-(\d{4})$/);
+
+  if (!m){
+    const y = new Date().getFullYear();
+    input.value = `0001-${y}`;
+    return;
+  }
+
+  const num = parseInt(m[1], 10);
+  const year = m[2];
+  const next = String(num + 1).padStart(m[1].length, "0");
+
+  input.value = `${next}-${year}`;
+}
+
+/* Tabla */
+function crearFila(data = {}){
+  const {
+    producto = "",
+    desc = "",
+    cant = 1,
+    precio = 0
+  } = data;
+
+  const tr = document.createElement("tr");
+
+  tr.innerHTML = `
+    <td data-label="Servicio">
+      <div class="m-row">
+        <span class="m-label">Servicio</span>
+        <input type="text" class="producto" value="${escapeHtml(producto)}" placeholder="Ej: Cambio de pantalla">
+      </div>
+    </td>
+
+    <td data-label="Descripción">
+      <div class="m-row">
+        <span class="m-label">Descripción</span>
+        <input type="text" class="desc" value="${escapeHtml(desc)}" placeholder="Ej: Laptop HP / Lenovo / Asus, pantalla 15.6, SSD 480GB, mantenimiento completo">
+      </div>
+    </td>
+
+    <td data-label="Cant.">
+      <div class="m-row">
+        <span class="m-label">Cant.</span>
+        <input type="number" class="cant center" min="0" step="1" value="${escapeHtml(cant)}" oninput="calcular()">
+      </div>
+    </td>
+
+    <td data-label="P. Unit">
+      <div class="m-row">
+        <span class="m-label">P. Unit</span>
+        <input type="number" class="precio num" min="0" step="0.01" value="${escapeHtml(precio)}" placeholder="S/" oninput="calcular()">
+      </div>
+    </td>
+
+    <td data-label="Total" class="num">
+      <div class="m-row total">
+        <span class="m-label">Total</span>
+        <span class="totalItem num">0.00</span>
+      </div>
+    </td>
+
+    <td data-label="Acciones" class="acciones">
+      <div class="m-row">
+        <span class="m-label">Acciones</span>
+
+        <div class="actions-buttons">
+          <button type="button" class="btn-icon" title="Duplicar fila" onclick="duplicarFila(this)">⧉</button>
+          <button type="button" class="btn-icon" title="Eliminar fila" onclick="eliminarFila(this)">✕</button>
+        </div>
+      </div>
+    </td>
+  `;
+
+  return tr;
+}
+
+function agregarFila(){
+  const tabla = document.getElementById("tabla");
+  tabla.appendChild(crearFila());
+  calcular();
+}
+
+function eliminarFila(btn){
+  const fila = btn.closest("tr");
+
+  if (fila){
+    fila.remove();
+  }
+
+  calcular();
+}
+
+function duplicarFila(btn){
+  const fila = btn.closest("tr");
+
+  if (!fila){
+    return;
+  }
+
+  const producto = fila.querySelector(".producto").value;
+  const desc = fila.querySelector(".desc").value;
+  const cant = fila.querySelector(".cant").value;
+  const precio = fila.querySelector(".precio").value;
+
+  const nueva = crearFila({
+    producto,
+    desc,
+    cant,
+    precio
+  });
+
+  fila.insertAdjacentElement("afterend", nueva);
+  calcular();
+}
+
+/* Totales */
+let adelantoAuto = true;
+
+function calcular(){
+  let subtotal = 0;
+
+  document.querySelectorAll("#tabla tr").forEach((tr, i) => {
+    if (i === 0){
+      return;
+    }
+
+    const cant = parseNumber(tr.querySelector(".cant")?.value);
+    const precio = parseNumber(tr.querySelector(".precio")?.value);
+    const lineTotal = Math.max(0, cant * precio);
+
+    const totalEl = tr.querySelector(".totalItem");
+
+    if (totalEl){
+      totalEl.textContent = money(lineTotal);
+    }
+
+    subtotal += lineTotal;
+  });
+
+  document.getElementById("subtotal").textContent = money(subtotal);
+
+  const adelantoInput = document.getElementById("adelanto");
+
+  if (adelantoAuto){
+    adelantoInput.value = money(subtotal * 0.50);
+  }
+
+  const adelanto = parseNumber(adelantoInput.value);
+
+  document.getElementById("saldo").textContent = money(Math.max(0, subtotal - adelanto));
+}
+
+function recalcularSaldoDesdeAdelanto(){
+  adelantoAuto = false;
+  calcular();
+}
+
+/* Condiciones + Observaciones */
+function getCondicionesSeleccionadas(){
+  const cond = [];
+
+  if (document.getElementById("cIncluyeDiseno").checked){
+    cond.push("Incluye diagnóstico técnico");
+  }
+
+  if (document.getElementById("cIncluyeInstalacion").checked){
+    cond.push("Incluye instalación de software");
+  }
+
+  if (document.getElementById("cEntregaDomicilio").checked){
+    cond.push("Recojo / entrega a domicilio");
+  }
+
+  if (document.getElementById("cUrgente").checked){
+    cond.push("Servicio urgente");
+  }
+
+  return cond;
+}
+
+function syncCondicionesPrint(){
+  const cond = getCondicionesSeleccionadas();
+  const obsRaw = (document.getElementById("observaciones").value || "").trim();
+
+  const lines = [];
+
+  if (cond.length){
+    lines.push(`• Condiciones: <strong>${escapeHtml(cond.join(" | "))}</strong>`);
+  } else {
+    lines.push(`• Condiciones: <strong>(sin marcar)</strong>`);
+  }
+
+  if (obsRaw){
+    const obsHtml = escapeHtml(obsRaw).replace(/\n/g, "<br>");
+    lines.push(`• Observaciones técnicas: <strong>${obsHtml}</strong>`);
+  } else {
+    lines.push(`• Observaciones técnicas: <strong>(vacío)</strong>`);
+  }
+
+  document.getElementById("condicionesPrintBody").innerHTML = lines.join("<br>");
+}
+
+function wireCondiciones(){
+  const ids = [
+    "cIncluyeDiseno",
+    "cIncluyeInstalacion",
+    "cEntregaDomicilio",
+    "cUrgente"
+  ];
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+
+    if (el){
+      el.addEventListener("change", syncCondicionesPrint);
+    }
+  });
+
+  const obs = document.getElementById("observaciones");
+
+  if (obs){
+    obs.addEventListener("input", syncCondicionesPrint);
+  }
+
+  window.addEventListener("beforeprint", syncCondicionesPrint);
+}
+
+function imprimir(){
+  syncCondicionesPrint();
+  window.print();
+}
+
+/* Copiar resumen */
+async function copiarResumen(){
+  const nro = (document.getElementById("numeroProforma").value || "").trim();
+  const fecha = document.getElementById("fecha").value;
+  const valido = document.getElementById("validoHasta").value;
+  const entrega = document.getElementById("fechaEntrega").value;
+
+  const cliente = (document.getElementById("clienteNombre").value || "").trim();
+  const tel = (document.getElementById("clienteTelefono").value || "").trim();
+  const doc = (document.getElementById("clienteDoc").value || "").trim();
+
+  const subtotal = document.getElementById("subtotal").textContent;
+  const adelanto = money(parseNumber(document.getElementById("adelanto").value));
+  const saldo = document.getElementById("saldo").textContent;
+
+  const rows = getRowsData().filter(r => ((r.producto || "") + (r.desc || "")).trim() !== "");
+
+  const lines = [];
+
+  lines.push(`🧾 PROFORMA SERVICIO TÉCNICO ${nro ? nro : ""}`.trim());
+  lines.push(`📅 Fecha: ${fecha} (Válida hasta: ${valido})`);
+
+  if (cliente){
+    lines.push(`👤 Cliente: ${cliente}`);
+  }
+
+  if (tel){
+    lines.push(`📞 Tel: ${tel}`);
+  }
+
+  if (doc){
+    lines.push(`🪪 RUC/DNI: ${doc}`);
+  }
+
+  if (entrega){
+    lines.push(`🚚 Entrega estimada: ${entrega}`);
+  }
+
+  lines.push("");
+  lines.push("💻 Detalle técnico:");
+
+  rows.forEach((r, idx) => {
+    const cant = r.cant ?? 0;
+    const p = money(parseNumber(r.precio));
+    const lt = money(Math.max(0, parseNumber(r.cant) * parseNumber(r.precio)));
+    const nombre = (r.producto || "").trim() ? `${r.producto}` : "(sin servicio)";
+    const desc = (r.desc || "").trim() ? ` — ${r.desc}` : "";
+
+    lines.push(`${idx + 1}) ${nombre}${desc} | ${cant} x S/${p} = S/${lt}`);
+  });
+
+  lines.push("");
+  lines.push(`💰 Subtotal: S/${subtotal}`);
+  lines.push(`✅ Adelanto: S/${adelanto}`);
+  lines.push(`📌 Saldo: S/${saldo}`);
+
+  const cond = getCondicionesSeleccionadas();
+
+  if (cond.length){
+    lines.push("");
+    lines.push("📌 Condiciones: " + cond.join(" | "));
+  }
+
+  const obs = (document.getElementById("observaciones").value || "").trim();
+
+  if (obs){
+    lines.push("📝 Obs. técnicas: " + obs);
+  }
+
+  const text = lines.join("\n");
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Resumen copiado ✅ Pégalo en WhatsApp.");
+  }catch{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    alert("Resumen copiado ✅ modo compatibilidad.");
+  }
+}
+
+function getRowsData(){
+  const rows = [];
+
+  document.querySelectorAll("#tabla tr").forEach((tr, i) => {
+    if (i === 0){
+      return;
+    }
+
+    rows.push({
+      producto: tr.querySelector(".producto")?.value || "",
+      desc: tr.querySelector(".desc")?.value || "",
+      cant: tr.querySelector(".cant")?.value || 0,
+      precio: tr.querySelector(".precio")?.value || 0
+    });
+  });
+
+  return rows;
+}
+
+/* Escapes */
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+</script>
+
+</body>
+</html>
